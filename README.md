@@ -2,15 +2,6 @@
 
 **Unlocking Vision Foundation Priors via Proximity Affinity Distillation for Domain-Generalized Building Footprint Extraction from ALS Point Clouds**
 
-Kuihao Wang<sup>a,b,&dagger;</sup>, Yujun Liu<sup>a,c,&dagger;</sup>, Ruisheng Wang<sup>a,d,*</sup>, Zikai Wei<sup>a</sup>, Jialu Sui<sup>c</sup>, Hongsheng Zhang<sup>c</sup>, and Yibin Tian<sup>e</sup>
-
-<sup>a</sup> School of Architecture and Urban Planning, Shenzhen University, Shenzhen, China  
-<sup>b</sup> Intelligent Computing Center, Shenzhen University, Shenzhen, China  
-<sup>c</sup> Department of Geography, The University of Hong Kong, Hong Kong, China  
-<sup>d</sup> State Key Laboratory of Subtropical Building and Urban Science, Shenzhen University, Shenzhen, China  
-<sup>e</sup> College of Mechatronics and Control Engineering, Shenzhen University, Shenzhen, China  
-<sup>&dagger;</sup> Equal contribution &nbsp;|&nbsp; <sup>*</sup> Corresponding author (`ruiswang@szu.edu.cn`)
-
 ---
 
 ## Release Status
@@ -129,17 +120,7 @@ boundary_logits = outputs["boundary"]  # [B, 1, 512, 512]
 
 ## Citation
 
-If you find **Point2Print** useful in your research, please consider citing:
-
-```bibtex
-@article{wang2026point2print,
-  title   = {Unlocking Vision Foundation Priors via Proximity Affinity Distillation for Domain-Generalized Building Footprint Extraction from ALS Point Clouds},
-  author  = {Wang, Kuihao and Liu, Yujun and Wang, Ruisheng and Wei, Zikai and Sui, Jialu and Zhang, Hongsheng and Tian, Yibin},
-  journal = {GIScience \& Remote Sensing},
-  year    = {2026},
-  note    = {Under review}
-}
-```
+Citation details will be updated upon paper acceptance.
 
 ## License
 
