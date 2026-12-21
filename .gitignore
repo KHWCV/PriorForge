@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Data, checkpoints, and run artifacts
+data/
+checkpoints/
+runs/
+logs/
+outputs/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.las
+*.laz
+*.npy
+*.gpkg

@@ -1,0 +1,55 @@
+{
+  "project": "Point2Print",
+  "data": {
+    "tile_size_m": 128.0,
+    "output_grid_size": 512,
+    "gsd_m": 0.25,
+    "point_budget": 100000,
+    "point_sampling": "uniform_without_replacement",
+    "height_percentiles": [2, 98],
+    "voxel_xy_cells": 128,
+    "voxel_z_cells": 16,
+    "augmentation": ["horizontal_flip", "vertical_flip"]
+  },
+  "model": {
+    "teacher_backbone": "dinov3_vitl16",
+    "teacher_dim": 1024,
+    "grid_size": 32,
+    "point_height_strata": 3,
+    "flat_height_threshold_m": 0.6,
+    "token_dim": 1024,
+    "student_visual_backbone": "vit_s",
+    "vit_depth": 12,
+    "vit_embed_dim": 384,
+    "vit_num_heads": 6,
+    "vit_mlp_ratio": 4.0,
+    "vit_drop_path_rate": 0.1,
+    "visual_dim": 256,
+    "voxel_channels": 24,
+    "decode_channels": 64,
+    "num_classes": 2
+  },
+  "pad": {
+    "lambda_s_max": 0.10,
+    "lambda_s_warmup_updates": 1500,
+    "lambda_a_max": 0.05,
+    "lambda_a_warmup_updates": 1500,
+    "lambda_a_ramp_end_update": 4499,
+    "ring_buffer_cells": 2,
+    "ring_dilation_kernel_px": 65,
+    "max_cells_per_set": 16,
+    "smooth_l1_beta": 1.0
+  },
+  "training": {
+    "epochs": 50,
+    "effective_batch_size": 16,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.05,
+    "lr_warmup_updates": 1500,
+    "scheduler": "linear_warmup_cosine_annealing",
+    "boundary_loss_weight": 0.15,
+    "boundary_kernel_size": 3,
+    "clip_grad_norm": 1.0
+  }
+}
