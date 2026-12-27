@@ -1,4 +1,4 @@
-"""Dual-path point-cloud encoders for Point2Print (Section 3.2)."""
+"""Dual-path point-cloud encoders for PriorForge (Section 3.2)."""
 
 import torch
 import torch.nn as nn

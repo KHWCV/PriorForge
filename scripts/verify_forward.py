@@ -1,4 +1,4 @@
-"""Self-contained sanity check for Point2Print student inference and PAD distillation.
+"""Self-contained sanity check for PriorForge student inference and PAD distillation.
 
 Runs on synthetic ALS point-cloud tensors (CPU or CUDA) without requiring external
 datasets or pretrained teacher weights:
@@ -18,8 +18,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from point2print import (  # noqa: E402
-    Point2PrintStudent,
+from priorforge import (  # noqa: E402
+    PriorForgeStudent,
     ProximityAffinityDistillation,
     affinity_distillation_weight,
     compute_task_loss,
@@ -66,18 +66,18 @@ def make_synthetic_batch(batch_size: int = 2, num_points: int = 4096, device: to
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Verify Point2Print core modules and PAD loss.")
+    parser = argparse.ArgumentParser(description="Verify PriorForge core modules and PAD loss.")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     args = parser.parse_args()
 
-    config_path = REPO_ROOT / "configs" / "point2print_vits_pad.json"
+    config_path = REPO_ROOT / "configs" / "priorforge_vits_pad.json"
     config = json.loads(config_path.read_text(encoding="utf-8"))
     if args.device == "auto":
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     else:
         device = torch.device(args.device)
 
-    model = Point2PrintStudent.from_config(config).to(device)
+    model = PriorForgeStudent.from_config(config).to(device)
     pad_cfg = config["pad"]
     pad_criterion = ProximityAffinityDistillation(
         max_cells_per_set=int(pad_cfg["max_cells_per_set"]),

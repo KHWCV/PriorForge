@@ -1,9 +1,9 @@
-"""Point2Print: Core model architecture and Proximity Affinity Distillation (PAD)."""
+"""PriorForge: Core model architecture and Proximity Affinity Distillation (PAD)."""
 
 from .decoder import BoundaryAwareDecoder, build_boundary_target, compute_task_loss
 from .encoders import ColorPointTokenEncoder, LightweightPointViT, VoxelGeometryEncoder
 from .fusion import CrossGatedFusion
-from .model import Point2PrintStudent
+from .model import PriorForgeStudent
 from .pad import (
     ProximityAffinityDistillation,
     affinity_distillation_weight,
@@ -15,7 +15,7 @@ from .pad import (
 )
 
 __all__ = [
-    "Point2PrintStudent",
+    "PriorForgeStudent",
     "ColorPointTokenEncoder",
     "LightweightPointViT",
     "VoxelGeometryEncoder",

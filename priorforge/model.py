@@ -1,4 +1,4 @@
-"""Point2Print dual-path point-cloud student network (Section 3.1 & 3.2)."""
+"""PriorForge dual-path point-cloud student network (Section 3.1 & 3.2)."""
 
 from typing import Dict, Optional, Tuple
 
@@ -20,7 +20,7 @@ class Norm2d(nn.Module):
         return self.norm(x.permute(0, 2, 3, 1)).permute(0, 3, 1, 2).contiguous()
 
 
-class Point2PrintStudent(nn.Module):
+class PriorForgeStudent(nn.Module):
     """Dual-path ALS point-cloud student for domain-generalized footprint extraction.
 
     Inference operates directly on raw ALS point clouds without the 2D VFM teacher
@@ -102,7 +102,7 @@ class Point2PrintStudent(nn.Module):
         )
 
     @classmethod
-    def from_config(cls, config: Dict) -> "Point2PrintStudent":
+    def from_config(cls, config: Dict) -> "PriorForgeStudent":
         model_cfg = config["model"]
         data_cfg = config["data"]
         return cls(

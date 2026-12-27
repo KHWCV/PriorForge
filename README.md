@@ -1,4 +1,4 @@
-# Point2Print
+# PriorForge
 
 **Unlocking Vision Foundation Priors via Proximity Affinity Distillation for Domain-Generalized Building Footprint Extraction from ALS Point Clouds**
 
@@ -7,18 +7,18 @@
 ## Release Status
 
 > **Core Code Preview (Under Review):**  
-> This repository currently provides the core model architecture (**dual-path ALS point-cloud student**) and the **Proximity Affinity Distillation (PAD)** implementation of **Point2Print**, together with the paper hyperparameters and a self-contained forward/backward verification script.  
+> This repository currently provides the core model architecture (**dual-path ALS point-cloud student**) and the **Proximity Affinity Distillation (PAD)** implementation of **PriorForge**, together with the paper hyperparameters and a self-contained forward/backward verification script.  
 > Full training/evaluation pipelines, curated target-domain evaluation manifests, and pretrained checkpoints will be released upon paper acceptance.
 
 ---
 
 ## Overview
 
-![Point2Print Architecture](assets/architecture.png)
+![PriorForge Architecture](assets/architecture.png)
 
-**Point2Print** is a 2D-to-3D distillation framework that unlocks 2D vision foundation model (VFM) priors for domain-generalized building footprint extraction directly from raw airborne laser scanning (ALS) point clouds:
+**PriorForge** is a 2D-to-3D distillation framework that unlocks 2D vision foundation model (VFM) priors for domain-generalized building footprint extraction directly from raw airborne laser scanning (ALS) point clouds:
 
-- **Dual-Path Point-Cloud Student (`Point2PrintStudent`)**: Combines a point-driven visual branch (`ColorPointTokenEncoder` + 12-layer `LightweightPointViT` ViT-S) with a parallel color-invariant 3D voxel geometry branch (`VoxelGeometryEncoder`), fused via occupancy-aware multi-scale Cross-Gated Fusion (`CrossGatedFusion`) and decoded by a Boundary-Aware Decoder (`BoundaryAwareDecoder`).
+- **Dual-Path Point-Cloud Student (`PriorForgeStudent`)**: Combines a point-driven visual branch (`ColorPointTokenEncoder` + 12-layer `LightweightPointViT` ViT-S) with a parallel color-invariant 3D voxel geometry branch (`VoxelGeometryEncoder`), fused via occupancy-aware multi-scale Cross-Gated Fusion (`CrossGatedFusion`) and decoded by a Boundary-Aware Decoder (`BoundaryAwareDecoder`).
 - **Proximity Affinity Distillation (`ProximityAffinityDistillation`, PAD)**: Operates solely during training using a frozen pretrained 2D VFM teacher (DINOv3 ViT-L/16):
   1. **Observation-supported local feature alignment ($\mathcal{L}_{\mathrm{S}}$)**: Weights cell-wise cosine distance by deterministic spatial support $W_u$ combining point count saturation and vertical stratum concentration.
   2. **Building-centered proximal affinity transfer ($\mathcal{L}_{\mathrm{A}}$)**: Distills pairwise teacher cosine affinities within individual buildings and between buildings and their dilated non-building surroundings using deterministic farthest-point sampling (FPS), fine-grid planar support $s_u$, soft area coverage, and two-level hierarchical averaging.
@@ -29,17 +29,17 @@
 ## Repository Structure
 
 ```text
-Point2Print/
+PriorForge/
 ├── assets/
-│   └── architecture.png             # Overview of the Point2Print architecture (Fig. 2)
+│   └── architecture.png             # Overview of the PriorForge architecture (Fig. 2)
 ├── configs/
-│   └── point2print_vits_pad.json    # Core architecture, PAD, and training hyperparameters
-├── point2print/
+│   └── priorforge_vits_pad.json     # Core architecture, PAD, and training hyperparameters
+├── priorforge/
 │   ├── __init__.py
 │   ├── encoders.py                  # Elevation-stratified point tokenizer, ViT-S, 3D voxel encoder
 │   ├── fusion.py                    # Occupancy-aware multi-scale Cross-Gated Fusion (CGF)
 │   ├── decoder.py                   # Boundary-Aware Decoder (BAR) and task losses
-│   ├── model.py                     # Complete dual-path Point2Print student network
+│   ├── model.py                     # Complete dual-path PriorForge student network
 │   └── pad.py                       # Proximity Affinity Distillation (PAD: L_S, L_A, Algorithm 1)
 ├── scripts/
 │   └── verify_forward.py            # Synthetic-tensor forward, RGB-free, and PAD backward check
@@ -78,10 +78,10 @@ This checks:
 ```python
 import json
 import torch
-from point2print import Point2PrintStudent, ProximityAffinityDistillation
+from priorforge import PriorForgeStudent, ProximityAffinityDistillation
 
-config = json.load(open("configs/point2print_vits_pad.json"))
-student = Point2PrintStudent.from_config(config).eval()
+config = json.load(open("configs/priorforge_vits_pad.json"))
+student = PriorForgeStudent.from_config(config).eval()
 
 # Inference directly on raw ALS point clouds (set colors=None for RGB-free surveys)
 with torch.no_grad():
@@ -106,7 +106,7 @@ boundary_logits = outputs["boundary"]  # [B, 1, 512, 512]
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | MFNet | 49.80 | 76.10 | 57.80 | 54.10 | 3.858 | 15.29 |
 | GeoBE | 53.30 | 79.40 | 61.40 | 57.00 | 3.878 | 15.21 |
-| **Point2Print (Ours)** | **58.10** | **82.20** | **67.40** | **62.00** | **0.0918** | **642.5** |
+| **PriorForge (Ours)** | **58.10** | **82.20** | **67.40** | **62.00** | **0.0918** | **642.5** |
 
 ### Zero-Shot Cross-Domain Generalization (Building IoU, %)
 
@@ -114,7 +114,7 @@ boundary_logits = outputs["boundary"]  # [B, 1, 512, 512]
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | GeoBE | 73.58 | 27.03 | 5.16 | 0.76 | 6.08 |
 | MFNet | 70.21 | 32.24 | 30.30 | 9.47 | 25.49 |
-| **Point2Print (Ours)** | **76.23** | **40.12** | **53.32** | **47.50** | **43.24** |
+| **PriorForge (Ours)** | **76.23** | **40.12** | **53.32** | **47.50** | **43.24** |
 
 ---
 
